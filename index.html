@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кафе «Колиба» — українська кухня для віруючих людей</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #f7ecd9 0%, #f0dfc0 100%);
+            color: #4a2f1b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: rgba(255, 255, 255, 0.5);
+            border-bottom: 3px double #a0672f;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #6b4423;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #a0672f;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .cross {
+            font-size: 2rem;
+            color: #a0672f;
+            margin: 20px 0;
+        }
+
+        .hero-banner {
+            position: relative;
+            margin: 40px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-banner .banner-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(74, 47, 27, 0.45);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-banner .banner-text h2 {
+            font-size: 2.6rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+            margin-bottom: 15px;
+        }
+
+        .hero-banner .banner-text p {
+            font-size: 1.3rem;
+            max-width: 640px;
+            text-shadow: 1px 1px 6px rgba(0,0,0,0.6);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid #a0672f;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature h3 {
+            font-size: 1.5rem;
+            color: #6b4423;
+            margin-bottom: 15px;
+        }
+
+        .menu-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 60px 40px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+
+        .menu-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #6b4423;
+            margin-bottom: 40px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 25px;
+            border-radius: 6px;
+            border-left: 4px solid #a0672f;
+        }
+
+        .menu-item .photo {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .menu-item h4 {
+            font-size: 1.3rem;
+            color: #6b4423;
+            margin-bottom: 10px;
+        }
+
+        .menu-item .price {
+            font-size: 1.2rem;
+            color: #a0672f;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #6b4423;
+            margin: 60px 0 10px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .gallery figure {
+            margin: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            background: white;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .gallery figure:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery figcaption {
+            padding: 14px 18px;
+            font-size: 1.05rem;
+            color: #6b4423;
+            text-align: center;
+        }
+
+        .schedule {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .schedule h2 {
+            font-size: 2rem;
+            color: #6b4423;
+            margin-bottom: 30px;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .schedule-item {
+            padding: 20px;
+            background: #faf3e6;
+            border-radius: 6px;
+        }
+
+        .schedule-item strong {
+            display: block;
+            color: #6b4423;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .cta {
+            text-align: center;
+            padding: 60px 20px;
+            background: #6b4423;
+            color: white;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #e0b070;
+            color: #4a2f1b;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #f0dfc0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #4a2f1b;
+            color: #e0b070;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-banner .banner-text h2 {
+                font-size: 2rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="cross">☦</div>
+        <h1>Кафе «Колиба»</h1>
+        <p class="subtitle">Українська кухня для віруючих людей</p>
+    </header>
+
+    <div class="container">
+        <section class="hero-banner">
+            <img src="assets/interior.png" alt="Інтер'єр кафе «Колиба»">
+            <div class="banner-text">
+                <h2>Ласкаво просимо до нашого дому</h2>
+                <p>Традиційна українська кухня, домашня атмосфера й піклування про душу.
+                Тут кожен гість — частина нашого спільного столу, де цінують віру, традиції та просте людське щастя.</p>
+            </div>
+        </section>
+
+        <div style="text-align:center; margin-bottom: 20px;">
+            <a href="#menu" class="btn">Переглянути меню</a>
+        </div>
+    </div>
+
+    <div class="container" style="padding-top:0;">
+        <section class="features">
+            <div class="feature">
+                <div class="feature-icon">🍞</div>
+                <h3>Домашня випічка</h3>
+                <p>Хліб на заквасці, пампушки до борщу, козацькі пиріжки — все за рецептами наших бабусь</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🍲</div>
+                <h3>Борщик із казана</h3>
+                <p>Настоящий борщик з червоної капусти й буряка, з пампушками та часником. Їмо в теплій компанії</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🕊️</div>
+                <h3>Духовна розмова</h3>
+                <p>Щотижня — зустрічі зі священиком, читання Писання й розмови про вічне</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌾</div>
+                <h3>Натуральні продукти</h3>
+                <p>Від фермерів без хімії та ГМО. Як було у наших предків — просто й чесно</p>
+            </div>
+        </section>
+
+        <section class="menu-section" id="menu">
+            <h2>Наше меню</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img class="photo" src="assets/borscht.png" alt="Борщик">
+                    <h4>БОРЩІЗ КАЗАНА</h4>
+                    <p>Наваристий борщик з буряка й капусти з грибами. Подаємо з пампушками, часником і сметаною.</p>
+                    <div class="price">280 грн</div>
+                </div>
+                <div class="menu-item">
+                    <img class="photo" src="assets/varenyky.png" alt="Вареники">
+                    <h4>ВАРЕНИКИ З КАПУСТОЮ</h4>
+                    <p>Ліпленики з відвареного картоплі та грибами. Соус — сметана або підсмажена цибуля.</p>
+                    <div class="price">200 грн</div>
+                </div>
+                <div class="menu-item">
+                    <img class="photo" src="assets/interior.png" alt="Узвар">
+                    <h4>УЗВАР І КУТЬЯ</h4>
+                    <p>Святе узвар із сушеного фрукту й кутья з маком та медом. Веруючі знають — це символ достатку.</p>
+                    <div class="price">120 грн</div>
+                </div>
+                <div class="menu-item">
+                    <img class="photo" src="assets/borscht.png" alt="Пампушки">
+                    <h4>ПАМПУШКИ З ЧАСНИКОМ</h4>
+                    <p>Пухкі пампушки, що пахнуть часником і кропом. До борщу — без них як без слова.</p>
+                    <div class="price">80 грн/порція</div>
+                </div>
+                <div class="menu-item">
+                    <img class="photo" src="assets/varenyky.png" alt="Деруни">
+                    <h4>ДЕРУНИ СМІЖЕНИ</h4>
+                    <p>Картопляні деруни зі сметаною та шкварками. Щедро, як у мами.</p>
+                    <div class="price">160 грн</div>
+                </div>
+                <div class="menu-item">
+                    <img class="photo" src="assets/interior.png" alt="Чай">
+                    <h4>ЧАЙ ІЗ ЗАВІВАРКИ</h4>
+                    <p>Чай із чабрецем, м'ятою й смородиною. Необмежене додавання.</p>
+                    <div class="price">90 грн</div>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="gallery-title">Наше кафе</h2>
+        <section class="gallery">
+            <figure>
+                <img src="assets/interior.png" alt="Затишний зал кафе">
+                <figcaption>Затишний зал — ікони, вишиванки й свіжий хліб</figcaption>
+            </figure>
+            <figure>
+                <img src="assets/church.jpg" alt="Дерев'яна церква">
+                <figcaption>Дерев'яна церква за два кроки від нашого двору</figcaption>
+            </figure>
+            <figure>
+                <img src="assets/borscht.png" alt="Борщик із казана">
+                <figcaption>Борщик із казана — щодня з ранку</figcaption>
+            </figure>
+            <figure>
+                <img src="assets/varenyky.png" alt="Вареники">
+                <figcaption>Вареники по-господарськи — зі сметаною та цибулею</figcaption>
+            </figure>
+        </section>
+
+        <section class="schedule">
+            <h2>Розклад богослужінь і зустрічей</h2>
+            <div class="schedule-grid">
+                <div class="schedule-item">
+                    <strong>Понеділок</strong>
+                    10:00 — Літургія<br>
+                    12:00 — Трапеза
+                </div>
+                <div class="schedule-item">
+                    <strong>Середа</strong>
+                    18:00 — Вечірня служба<br>
+                    19:30 — Розмова
+                </div>
+                <div class="schedule-item">
+                    <strong>П'ятниця</strong>
+                    10:00 — Літургія<br>
+                    12:00 — Трапеза
+                </div>
+                <div class="schedule-item">
+                    <strong>Неділя</strong>
+                    09:00 — Божественна літургія<br>
+                    11:00 — Спільна трапеза
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2>Приходьте до нас</h2>
+            <p>Ми чекаємо на вас щодня. Тут знайде місце всі — і голодні, і ті, хто шукає істину.</p>
+            <a href="tel:+380441234567" class="btn">Подзвонити: +38 (044) 123-45-67</a>
+        </section>
+    </div>
+
+    <footer>
+        <p><strong>Кафе «Колиба»</strong></p>
+        <p>м. Київ, вул. Козацька, 7</p>
+        <p>Щодня з 08:00 до 20:00</p>
+        <p style="margin-top: 20px; font-size: 0.9rem;">☦ Слава Богу за все! ☦</p>
+    </footer>
+</body>
+</html>
